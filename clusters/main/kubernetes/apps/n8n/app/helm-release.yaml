@@ -98,7 +98,7 @@ spec:
       data:
         enabled: true
         volsync:
-          - name: data-3
+          - name: data-4
             credentials: backblaze
             type: restic
             dest:
