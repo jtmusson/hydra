@@ -8,6 +8,7 @@ resources:
   - longhorn/ks.yaml
   - metallb/ks.yaml
   - openebs/ks.yaml
+  - plugin-barman-cloud/ks.yaml
   - snapshot-controller/ks.yaml
   - system-upgrade
   - volsync/ks.yaml
