@@ -132,19 +132,21 @@ spec:
                 TUDUDI_TRUST_PROXY: "1"
                 TUDUDI_UPLOAD_PATH: "/app/uploads"
                 DB_DIALECT: "postgres"
-                DB_HOST: 
-                  secretKeyRef:
-                    expandObjectName: false
-                    name: "tududi-app-template-postgresqlcreds"
-                    key: plainhost
+                DB_HOST: "tududi-app-template-cnpg-main-rw"
+                # DB_HOST: 
+                #   secretKeyRef:
+                #     expandObjectName: false
+                #     name: "tududi-app-template-postgresqlcreds"
+                #     key: plainhost
                 DB_PORT: "5432"
                 DB_NAME: "{{ .Values.dependencies.postgresql.depconfig.postgresqlDatabase }}"
                 DB_USER: "{{ .Values.dependencies.postgresql.depconfig.postgresqlUsername }}"
-                DB_PASSWORD: 
-                  secretKeyRef:
-                    expandObjectName: false
-                    name: "tududi-app-template-postgresqlcreds"
-                    key: postgresql-password
+                DB_PASSWORD: "PLACEHOLDERPASSWORD"
+                # DB_PASSWORD: 
+                #   secretKeyRef:
+                #     expandObjectName: false
+                #     name: "tududi-app-template-postgresqlcreds"
+                #     key: postgresql-password
                 # RATE_LIMITING_ENABLED: false
                 SWAGGER_ENABLED: true
                 DISABLE_TELEGRAM: true
