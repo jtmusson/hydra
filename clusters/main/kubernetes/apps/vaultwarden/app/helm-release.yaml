@@ -91,7 +91,6 @@ spec:
     dependencies:
       postgresql:
         operator:
-          # pgVersion: 16 # pin version until cluster upgraded
           cluster:
             singleNode: true
             instances: 1

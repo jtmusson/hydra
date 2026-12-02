@@ -64,7 +64,6 @@ spec:
         depconfig:
           password: "${HOMEASSISTANT_CNPG_PASSWORD}"
         operator:
-          # pgVersion: 16 # pin version until cluster upgraded
           cluster:
             singleNode: true
             instances: 1
