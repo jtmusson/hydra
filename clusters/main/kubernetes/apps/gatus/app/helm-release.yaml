@@ -80,7 +80,7 @@ spec:
             {{- if .Values.dependencies.postgresql.enabled }}
             storage:
               type: postgres
-              path: {{ printf "%s{GATUS_DB_URL}?client_encoding=utf8" "$" | quote }}
+              path: "$${GATUS_DB_URL}?client_encoding=utf8"
             {{- end }}
             ui:
               logo: "https://musson.uk/favicon.png"
