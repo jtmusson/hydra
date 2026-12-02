@@ -1,4 +1,5 @@
 ---
+# yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/websites/refs/heads/main/truecharts/public/schemas/helm-release/32.8.5.schema.json
 apiVersion: helm.toolkit.fluxcd.io/v2
 kind: HelmRelease
 metadata:
@@ -9,7 +10,7 @@ spec:
   chart:
     spec:
       chart: gatus
-      version: 5.3.5
+      version: 6.0.1
       sourceRef:
         kind: HelmRepository
         name: truecharts
@@ -56,30 +57,31 @@ spec:
             group: "Network - Monitoring"
             widget:
               enabled: true
-          traefik:
-            enabled: false
-    cnpg:
-      main:
-        enabled: true
-        cluster:
-          singleNode: true
-          instances: 1
-        mode: recovery # change to `recovery` on restore
-        backups:
-          enabled: true
-          credentials: backblaze
-          retentionPolicy: "14d"
-        recovery:
-          credentials: backblaze
+    dependencies:
+      postgresql:
+        operator:
+          pgVersion: 16 # pin version until cluster upgraded
+          cluster:
+            singleNode: true
+            instances: 1
+          mode: recovery # change to `recovery` on restore
+          backups:
+            enabled: true
+            credentials: backblaze
+            retentionPolicy: "14d"
+          recovery:
+            method: object_store
+            credentials: backblaze
     configmap:
       config:
         enabled: true
         data:
           config.yaml: |
+            {{- if .Values.dependencies.postgresql.enabled }}
             storage:
               type: postgres
-              path: "postgresql://gatus:PLACEHOLDERPASSWORD@gatus-cnpg-main-rw:5432/gatus?client_encoding=utf8"
-
+              path: {{ printf "%s{GATUS_DB_URL}?client_encoding=utf8" "$" | quote }}
+            {{- end }}
             ui:
               logo: "https://musson.uk/favicon.png"
               buttons:
@@ -103,7 +105,7 @@ spec:
                 password: "${GATUS_EMAIL_HOST_PASSWORD}"
                 host: "${SMTP_SERVER}"
                 port: ${SMTP_PORT}
-                to: "${EMAIL1}"
+                to: "${EMAIL0}"
                 default-alert:
                   failure-threshold: 1
                   success-threshold: 1
