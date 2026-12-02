@@ -137,7 +137,7 @@ spec:
                 DB_HOST: 
                   secretKeyRef:
                     expandObjectName: false
-                    name: '{{ printf "%s-%s" .Release.Name "postgresqlcreds" }}'
+                    name: "tududi-app-template-postgresqlcreds"
                     key: plainhost
                 DB_PORT: "5432"
                 DB_NAME: "{{ .Values.dependencies.postgresql.depconfig.postgresqlDatabase }}"
@@ -145,7 +145,7 @@ spec:
                 DB_PASSWORD: 
                   secretKeyRef:
                     expandObjectName: false
-                    name: '{{ printf "%s-%s" .Release.Name "postgresqlcreds" }}'
+                    name: "tududi-app-template-postgresqlcreds"
                     key: postgresql-password
                 # RATE_LIMITING_ENABLED: false
                 SWAGGER_ENABLED: true
