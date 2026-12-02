@@ -103,11 +103,11 @@ spec:
       data:
         enabled: true
         volsync:
-          - name: data
+          - name: data-1
             credentials: backblaze
             type: restic
             dest:
-              enabled: true
+              enabled: false
               cacheCapacity: 10Gi
             src:
               enabled: true
