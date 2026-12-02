@@ -30,7 +30,7 @@ spec:
     keepHistory: false
   values:
     global:
-      stopAll: false
+      stopAll: true
     resources:
       requests:
         cpu: 25m
@@ -57,8 +57,6 @@ spec:
             certificateIssuer: cloudflare-prod
             enabled: true
           homepage:
-            enabled: false
-          traefik:
             enabled: false
     service:
       main:
@@ -97,20 +95,6 @@ spec:
           recovery:
             method: object_store
             credentials: backblaze
-    securityContext:
-      container: 
-        runAsUser: 0
-        runAsGroup: 0
-        readOnlyRootFilesystem: false
-        allowPrivilegeEscalation: true
-        # capabilities:
-        #  add:
-        #    - CHOWN
-        #    - FOWNER
-        #    - SYS_CHROOT
-        #    - MKNOD
-      pod:
-        supplementalGroups: [1001]
     workload:
       main:
         podSpec:
