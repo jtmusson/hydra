@@ -107,11 +107,11 @@ spec:
       config:
         enabled: true
         volsync:
-          - name: config-1
+          - name: config-2
             credentials: backblaze
             type: restic
             dest:
-              enabled: true
+              enabled: false # set to true on restore from backup
               cacheCapacity: 10Gi
             src:
               enabled: true
