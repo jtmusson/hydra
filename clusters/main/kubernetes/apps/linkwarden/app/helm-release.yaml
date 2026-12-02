@@ -1,4 +1,5 @@
 ---
+# yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/websites/refs/heads/main/truecharts/public/schemas/helm-release/32.8.5.schema.json
 apiVersion: helm.toolkit.fluxcd.io/v2
 kind: HelmRelease
 metadata:
@@ -9,7 +10,7 @@ spec:
   chart:
     spec:
       chart: linkwarden
-      version: 9.2.0
+      version: 10.0.0
       sourceRef:
         kind: HelmRepository
         name: truecharts
@@ -64,18 +65,21 @@ spec:
                 key: ${LINKWARDEN_API_KEY}
           traefik:
             enabled: false
-    cnpg:
-      main:
-        cluster:
-          singleNode: true
-          instances: 1
-        mode: recovery # change to `recovery` on restore
-        backups:
-          enabled: true
-          credentials: backblaze
-          retentionPolicy: "14d"
-        recovery:
-          credentials: backblaze
+    dependencies:
+      postgresql:
+        operator:
+          pgVersion: 16 # pin version until cluster upgraded
+          cluster:
+            singleNode: true
+            instances: 1
+          mode: recovery # change to `recovery` on restore
+          backups:
+            enabled: true
+            credentials: backblaze
+            retentionPolicy: "14d"
+          recovery:
+            method: object_store
+            credentials: backblaze
     persistence:
       data:
         enabled: true
