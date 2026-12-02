@@ -96,6 +96,20 @@ spec:
           recovery:
             method: object_store
             credentials: backblaze
+    securityContext:
+      container: 
+        runAsUser: 0
+        runAsGroup: 0
+        readOnlyRootFilesystem: false
+        allowPrivilegeEscalation: true
+        # capabilities:
+        #  add:
+        #    - CHOWN
+        #    - FOWNER
+        #    - SYS_CHROOT
+        #    - MKNOD
+      pod:
+        supplementalGroups: [1001]
     workload:
       main:
         podSpec:
