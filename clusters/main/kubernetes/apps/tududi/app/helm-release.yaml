@@ -79,6 +79,7 @@ spec:
               cacheCapacity: 10Gi
     dependencies:
       postgresql:
+        enabled: true
         depconfig:
           postgresqlUsername: tududi
           postgresqlDatabase: tududi
