@@ -70,11 +70,11 @@ spec:
     persistence:
       config:
         volsync:
-          - name: config-1
+          - name: config-2
             type: restic
             credentials: backblaze
             dest:
-              enabled: true
+              enabled: false
             src:
               enabled: true
     service:
