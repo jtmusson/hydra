@@ -78,4 +78,4 @@ spec:
     secret:
       env-secrets:
         data:
-          PGADMIN_DEFAULT_PASSWORD: "${COLLABORA_ADMIN_PASS}"
+          PGADMIN_DEFAULT_PASSWORD: "${PGADMIN_DEFAULT_PASSWORD}"
