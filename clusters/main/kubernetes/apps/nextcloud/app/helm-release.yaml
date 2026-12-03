@@ -57,8 +57,6 @@ spec:
             enabled: true
             credentials: backblaze
             retentionPolicy: "14d"
-            manualBackups:
-              - name: post-v18-wal-reset-2026-12-02
           recovery:
             method: object_store
             credentials: backblaze
