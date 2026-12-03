@@ -53,8 +53,6 @@ spec:
             enabled: true
             credentials: backblaze
             retentionPolicy: "14d"
-            manualBackups:
-              - name: post-rebuild-2026-12-15
           recovery:
             method: object_store
             credentials: backblaze
