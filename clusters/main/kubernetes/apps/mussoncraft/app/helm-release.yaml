@@ -124,7 +124,7 @@ spec:
                 # https://learn.microsoft.com/en-us/minecraft/creator/documents/bedrockserver/server-properties
                 ENABLE_LAN_VISIBILITY: true
                 SERVER_NAME: "Mussoncraft"
-                VIEW_DISTANCE: 32
+                VIEW_DISTANCE: 16
                 PLAYER_IDLE_TIMEOUT: 0
                 WHITE_LIST: true # set because source chart sets to false otherwise
                 ALLOW_LIST: true
