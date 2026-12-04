@@ -131,12 +131,12 @@ spec:
                 ALLOW_LIST_USERS: "${MINECRAFT_ALLOW_LIST_USERS}"
                 CONTENT_LOG_CONSOLE_OUTPUT_ENABLED: false
                 STOP_SERVER_ANNOUNCE_DELAY: 60
-              probes:
-                startup:
-                  type: tcp
-                liveness:
-                  type: tcp
-                readiness:
-                  type: http
-                  path: /v1/join
-                  port: 19132
+              # probes:
+              #   startup:
+              #     type: tcp
+              #   liveness:
+              #     type: tcp
+              #   readiness:
+              #     type: http
+              #     path: /v1/join
+              #     port: 19132
