@@ -122,16 +122,7 @@ spec:
                 OPS: "${MINECRAFT_OPS}"
                 SERVER_NAME: 71YC Server
                 TEXTUREPACK_REQUIRED: true
-                VIEW_DISTANCE: 64
+                VIEW_DISTANCE: 32
                 WHITE_LIST: true # set because source chart sets to false otherwise
                 ALLOW_LIST: true
                 ALLOW_LIST_USERS: "${MINECRAFT_ALLOW_LIST_USERS}"
-              probes:
-                startup:
-                  type: tcp
-                liveness:
-                  type: tcp
-                readiness:
-                  type: http
-                  path: /v1/join
-                  port: 19132
