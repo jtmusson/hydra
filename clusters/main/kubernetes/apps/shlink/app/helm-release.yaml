@@ -89,4 +89,5 @@ spec:
                 # CORS_ALLOW_CREDENTIALS: true
                 INITIAL_API_KEY: "${SHLINK_API_KEY}"
                 GEOLITE_LICENSE_KEY: "${GEOLITE_LICENSE_KEY}"
+                GEOLOCATION_STRATEGIES: "cloudflare,geolite2"
                 DISABLE_TRACKING_FROM: "10.0.0.0/8,172.16.0.0/12,192.168.0.0/16" # disable tracking from private IPv4 networks
