@@ -38,6 +38,8 @@ spec:
     resources:
       requests:
         cpu: 50m
+      limits:
+        cpu: 2000m
     podOptions:
       terminationGracePeriodSeconds: 90
     credentials:
@@ -117,7 +119,7 @@ spec:
                 GAMEMODE: survival
                 LEVEL_NAME: "Mussoncraft"
                 ONLINE_MODE: true
-                MAX_PLAYERS: 8
+                MAX_PLAYERS: 6
                 MAX_THREADS: 0
                 DEFAULT_PLAYER_PERMISSION_LEVEL: "member"
                 # DO NOT SET false: this forces BDS to bind 19132/19133, including
@@ -126,18 +128,10 @@ spec:
                 ENABLE_LAN_VISIBILITY: true
                 SERVER_NAME: "Mussoncraft"
                 VIEW_DISTANCE: 16
+                TICK_DISTANCE: 4
                 PLAYER_IDLE_TIMEOUT: 0
                 WHITE_LIST: true # set because source chart sets to false otherwise
                 ALLOW_LIST: true
                 ALLOW_LIST_USERS: "${MINECRAFT_ALLOW_LIST_USERS}"
                 CONTENT_LOG_CONSOLE_OUTPUT_ENABLED: false
                 STOP_SERVER_ANNOUNCE_DELAY: 60
-              # probes:
-              #   startup:
-              #     type: tcp
-              #   liveness:
-              #     type: tcp
-              #   readiness:
-              #     type: http
-              #     path: /v1/join
-              #     port: 19132
