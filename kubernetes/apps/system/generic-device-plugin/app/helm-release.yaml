@@ -49,5 +49,5 @@ spec:
                   name: optical
                   groups: 
                     - paths: # NOTE: device numbering may change if a device is added or removed from the system
-                      - path: /dev/sr0
-                      - path: /dev/sg0
+                      - path: /dev/sr1
+                      - path: /dev/sg1
