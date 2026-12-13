@@ -22,6 +22,21 @@ spec:
             username: flux
             groups:
               - flux-admin
+      ingress:
+        enabled: true
+        className: internal
+        annotations:
+          cert-manager.io/cluster-issuer: cloudflare-prod
+          nginx.ingress.kubernetes.io/whitelist-source-range: ${WHITELIST_IP_RANGE},${PODNET}
+        hosts:
+          - host: flux.${BASE_DOMAIN}
+            paths:
+              - path: /
+                pathType: Prefix
+        tls:
+          - hosts:
+              - flux.${BASE_DOMAIN}
+            secretName: flux-web-tls-0
 
       # httpRoute:
       #   enabled: true

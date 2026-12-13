@@ -3,4 +3,4 @@ kind: Kustomization
 resources:
   - clusterrolebinding.yaml
   - helm-release.yaml
-  - ingress.yaml
+  # - ingress.yaml
