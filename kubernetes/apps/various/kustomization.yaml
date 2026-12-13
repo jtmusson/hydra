@@ -4,4 +4,5 @@ resources:
   - audiobookshelf/ks.yaml
   - ext-scrutiny/ks.yaml
   - handbrake/ks.yaml
+  - home-assistant/ks.yaml
   - makemkv/ks.yaml
