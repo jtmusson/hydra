@@ -13,3 +13,4 @@ resources:
   - metube/ks.yaml
   - minecraft-bedrock/ks.yaml
   - mosquitto/ks.yaml
+  - mussoncraft/ks.yaml
