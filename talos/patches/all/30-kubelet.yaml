@@ -24,6 +24,6 @@ config:
     - priority: 2000001000
       shutdownGracePeriodSeconds: 30
   # Garbage collection thresholds for images.
-  imageGCHighThresholdPercent: 50
-  imageGCLowThresholdPercent: 30
+  imageGCHighThresholdPercent: 40
+  imageGCLowThresholdPercent: 35
   imageMinimumGCAge: "30m"
