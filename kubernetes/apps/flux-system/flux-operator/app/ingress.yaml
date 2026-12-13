@@ -13,7 +13,7 @@ metadata:
 spec:
   ingressClassName: internal
   rules:
-  - host: flux-operator.${BASE_DOMAIN_EXT}
+  - host: flux-operator.${BASE_DOMAIN}
     http:
       paths:
       - pathType: Prefix
