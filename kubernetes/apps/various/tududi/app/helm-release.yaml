@@ -85,9 +85,22 @@ spec:
             credentials: backblaze
     securityContext:
       container: 
-        runAsUser: 568
-        runAsGroup: 568
-        runAsNonRoot: true
+        runAsUser: 0
+        runAsGroup: 0
+        runAsNonRoot: false
+        readOnlyRootFilesystem: false
+        allowPrivilegeEscalation: false
+        capabilities:
+          drop: []
+          add:
+            - CHOWN
+            - DAC_OVERRIDE
+            - FOWNER
+            - SETUID
+            - SETGID
+      pod:
+        fsGroup: 568
+        fsGroupChangePolicy: OnRootMismatch
     workload:
       main:
         podSpec:
@@ -134,5 +147,5 @@ spec:
                 EMAIL_FROM_ADDRESS: ${TUDUDI_EMAIL_HOST_USER}
                 # EMAIL_FROM_NAME:
                 PUID: "568"
-                GUID: "568"
+                PGID: "568"
                 CALDAV_ALLOW_PRIVATE_HOSTS: true
