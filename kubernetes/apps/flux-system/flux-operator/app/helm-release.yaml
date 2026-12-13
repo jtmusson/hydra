@@ -21,20 +21,6 @@ spec:
             username: flux
             groups:
               - flux-admin
-    ingress:
-      main:
-        enabled: true
-        ingressClassName: internal
-        annotations:
-          nginx.ingress.kubernetes.io/whitelist-source-range: ${WHITELIST_IP_RANGE},${PODNET}
-        hosts:
-          - host: flux.${BASE_DOMAIN}
-        integrations:
-          certManager:
-            certificateIssuer: "cloudflare-prod"
-            enabled: true
-          homepage:
-            enabled: false
 
       # httpRoute:
       #   enabled: true

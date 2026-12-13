@@ -1,0 +1,29 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: flux-operator
+  namespace: flux-system
+  annotations:
+      cert-manager.io/cluster-issuer: cloudflare-prod
+      cert-manager.io/private-key-rotation-policy: Always
+      nginx.ingress.kubernetes.io/limit-rps: "5"
+      nginx.ingress.kubernetes.io/limit-burst-multiplier: "3"
+      nginx.ingress.kubernetes.io/limit-connections: "10"
+      nginx.ingress.kubernetes.io/whitelist-source-range: ${WHITELIST_IP_RANGE},${PODNET}
+spec:
+  ingressClassName: internal
+  rules:
+  - host: flux-operator.${BASE_DOMAIN_EXT}
+    http:
+      paths:
+      - pathType: Prefix
+        path: /
+        backend:
+          service:
+            name: flux-operator
+            port:
+              number: 80
+  tls:
+    - hosts:
+      - flux-operator.${BASE_DOMAIN_EXT}
+      secretName: flux-operator-tls-0
