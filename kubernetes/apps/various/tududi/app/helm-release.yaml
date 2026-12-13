@@ -90,14 +90,6 @@ spec:
         runAsNonRoot: false
         readOnlyRootFilesystem: false
         allowPrivilegeEscalation: false
-        capabilities:
-          drop: []
-          add:
-            - CHOWN
-            - DAC_OVERRIDE
-            - FOWNER
-            - SETUID
-            - SETGID
       pod:
         fsGroup: 568
         fsGroupChangePolicy: OnRootMismatch
