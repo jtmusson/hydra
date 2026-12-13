@@ -1,0 +1,92 @@
+---
+# yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/websites/refs/heads/main/truecharts/public/schemas/helm-release/32.13.2.schema.json
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: homepage
+  namespace: homepage
+spec:
+  interval: 1h
+  chart:
+    spec:
+      chart: homepage
+      version: 15.3.0
+      sourceRef:
+        kind: HelmRepository
+        name: truecharts
+        namespace: flux-system
+  values:
+    global:
+      stopAll: false
+    resources:
+      requests:
+        cpu: 10m
+    addons:
+      codeserver:
+        enabled: true # change to 'true' when codeserver needed
+        service:
+          ports:
+            codeserver:
+              port: 12321
+          type: ClusterIP
+        ingress:
+          enabled: true
+          ingressClassName: internal
+          annotations:
+            nginx.ingress.kubernetes.io/whitelist-source-range: ${WHITELIST_IP_RANGE}
+          hosts:
+            - host: homepage-vs.${BASE_DOMAIN}
+              paths:
+                - path: /
+                  pathType: Prefix
+          integrations:
+            certManager:
+              enabled: true
+              certificateIssuer: cloudflare-prod
+    credentials:
+      backblaze:
+        accessKey: "${B2_ACCESSKEY}"
+        bucket: "${B2_BUCKET}"
+        encrKey: "${B2_ENCRKEY}"
+        secretKey: "${B2_SECRETKEY}"
+        type: s3
+        url: "${B2_URL}"
+    forceConfigFromValues: false
+    persistence:
+      config:
+        volsync:
+          - name: config-2
+            type: restic
+            credentials: backblaze
+            dest:
+              enabled: true
+            src:
+              enabled: true
+    service:
+      main:
+        type: ClusterIP
+    ingress:
+      main:
+        enabled: true
+        ingressClassName: internal
+        hosts:
+          - host: homepage.${BASE_DOMAIN}
+        integrations:
+          certManager:
+            certificateIssuer: "cloudflare-prod"
+            enabled: true
+    workload:
+      main:
+        podSpec:
+          containers:
+            main:
+              env:
+                HOMEPAGE_ALLOWED_HOSTS: "homepage.${BASE_DOMAIN}"
+                HOMEPAGE_EXTERNAL_URL: "https://homepage.${BASE_DOMAIN}"
+              probes:
+                liveness:
+                  path: "/api/healthcheck"
+                readiness:
+                  path: "/api/healthcheck"
+                startup:
+                  path: "/api/healthcheck"
