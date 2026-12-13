@@ -1,0 +1,111 @@
+---
+# yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/websites/refs/heads/main/truecharts/public/schemas/helm-release/32.13.2.schema.json
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: vaultwarden
+  namespace: vaultwarden
+spec:
+  interval: 1h
+  chart:
+    spec:
+      chart: vaultwarden
+      version: 32.1.0
+      sourceRef:
+        kind: HelmRepository
+        name: truecharts
+        namespace: flux-system
+  timeout: 30m
+  values:
+    global:
+      stopAll: false
+    resources:
+      requests:
+        cpu: 10m
+    vaultwarden:
+      signupDomains:
+        - musson.uk
+      verifySignup: true
+      requireEmail: true
+      showPasswordHint: false
+      # hibpApiKey: "${VAULTWARDEN_HIBP_API_KEY}"
+      smtp:
+        enabled: true
+        security: "force_tls"
+        host: "${SMTP_SERVER}"
+        from: "${VAULTWARDEN_EMAIL_HOST_USER}"
+        port: "${SMTP_PORT}"
+        user: "${VAULTWARDEN_EMAIL_HOST_USER}"
+        password: "${VAULTWARDEN_EMAIL_HOST_PASSWORD}"
+      yubico:
+        enabled: true
+        clientId: "${VAULTWARDEN_YUBICO_CLIENT_ID}"
+        secretKey: "${VAULTWARDEN_YUBICO_SECRET_KEY}"
+      push:
+        enabled: true
+        installationId: "${VAULTWARDEN_PUSH_INSTALLATION_ID}"
+        installationKey: "${VAULTWARDEN_PUSH_INSTALLATION_KEY}"
+      log:
+        level: "info"
+    credentials:
+      backblaze:
+        accessKey: "${B2_ACCESSKEY}"
+        bucket: "${B2_BUCKET}"
+        encrKey: "${B2_ENCRKEY}"
+        secretKey: "${B2_SECRETKEY}"
+        type: s3
+        url: "${B2_URL}"
+    ingress:
+      main:
+        enabled: true
+        ingressClassName: external
+        annotations:
+          nginx.ingress.kubernetes.io/whitelist-source-range: ${PRIVATE_IP_RANGE},${PODNET}
+          external-dns.alpha.kubernetes.io/target: hydra.${BASE_DOMAIN}
+          external-dns.kubernetes.io/target: hydra.${BASE_DOMAIN}
+        hosts:
+          - host: vaultwarden.${BASE_DOMAIN_EXT}
+        integrations:
+          certManager:
+            certificateIssuer: cloudflare-prod
+            enabled: true
+          homepage:
+            enabled: true
+            group: Developer
+            widget:
+              enabled: false
+    dependencies:
+      postgresql:
+        operator:
+          cluster:
+            singleNode: true
+            instances: 1
+          mode: recovery # change to `recovery` on restore
+          backups:
+            enabled: true
+            credentials: backblaze
+            retentionPolicy: "14d"
+          recovery:
+            method: object_store
+            credentials: backblaze
+    persistence:
+      data:
+        enabled: true
+        volsync:
+          - name: data-1
+            credentials: backblaze
+            type: restic
+            dest:
+              enabled: true
+              cacheCapacity: 10Gi
+            src:
+              enabled: true
+              cacheCapacity: 10Gi
+    workload:
+      main:
+        podSpec:
+          containers:
+            main:
+              env:
+                PUSH_RELAY_URI: https://api.bitwarden.eu
+                PUSH_IDENTITY_URI: https://identity.bitwarden.eu
