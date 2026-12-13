@@ -11,3 +11,4 @@ resources:
   - linkwarden/ks.yaml
   - makemkv/ks.yaml
   - metube/ks.yaml
+  - minecraft-bedrock/ks.yaml
