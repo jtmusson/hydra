@@ -15,7 +15,7 @@ spec:
       create: true
     web:
       config:
-        baseURL: https://flux-operator.${BASE_DOMAIN}
+        baseURL: https://flux.${BASE_DOMAIN}
         authentication:
           type: Anonymous
           anonymous:
@@ -41,7 +41,7 @@ spec:
       # httpRoute:
       #   enabled: true
       #   hostnames:
-      #     - flux-operator.${DOMAIN_0}
+      #     - flux.${DOMAIN_0}
       #   parentRefs:
       #     - name: envoy-internal
       #       namespace: envoy-gateway
