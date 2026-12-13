@@ -12,3 +12,4 @@ resources:
   - makemkv/ks.yaml
   - metube/ks.yaml
   - minecraft-bedrock/ks.yaml
+  - mosquitto/ks.yaml
