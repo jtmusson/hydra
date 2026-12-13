@@ -22,3 +22,4 @@ resources:
   - seerr/ks.yaml
   - shlink/ks.yaml
   - shlink-web-client/ks.yaml
+  - tududi/ks.yaml
