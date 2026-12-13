@@ -25,5 +25,5 @@ spec:
               number: 80
   tls:
     - hosts:
-      - flux-operator.${BASE_DOMAIN_EXT}
+      - flux-operator.${BASE_DOMAIN}
       secretName: flux-operator-tls-0
