@@ -18,3 +18,4 @@ resources:
   - nebula-sync/ks.yaml
   - ntfy/ks.yaml
   - paperless-ngx/ks.yaml
+  - peanut/ks.yaml
