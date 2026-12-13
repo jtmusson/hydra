@@ -19,3 +19,4 @@ resources:
   - ntfy/ks.yaml
   - paperless-ngx/ks.yaml
   - peanut/ks.yaml
+  - seerr/ks.yaml
