@@ -23,4 +23,4 @@ resources:
   - shlink/ks.yaml
   - shlink-web-client/ks.yaml
   - tududi/ks.yaml
-  - vaultwardens/ks.yaml
+  - vaultwarden/ks.yaml
