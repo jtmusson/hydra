@@ -60,7 +60,7 @@ spec:
             credentials: backblaze
             type: restic
             dest:
-              enabled: false # change to true on restore
+              enabled: true # change to true on restore
               cacheCapacity: 10Gi
             src:
               enabled: true
@@ -75,7 +75,7 @@ spec:
           cluster:
             singleNode: true
             instances: 1
-          mode: standalone # change to `recovery` on restore
+          mode: recovery # change to `recovery` on restore
           backups:
             enabled: true
             credentials: backblaze
@@ -87,12 +87,16 @@ spec:
       container: 
         runAsUser: 0
         runAsGroup: 0
-        runAsNonRoot: false
         readOnlyRootFilesystem: false
-        allowPrivilegeEscalation: false
+        allowPrivilegeEscalation: true
+        # capabilities:
+        #  add:
+        #    - CHOWN
+        #    - FOWNER
+        #    - SYS_CHROOT
+        #    - MKNOD
       pod:
-        fsGroup: 568
-        fsGroupChangePolicy: OnRootMismatch
+        supplementalGroups: [1001]
     workload:
       main:
         podSpec:
@@ -138,6 +142,4 @@ spec:
                 EMAIL_SMTP_PASSWORD: ${TUDUDI_EMAIL_HOST_PASSWORD}
                 EMAIL_FROM_ADDRESS: ${TUDUDI_EMAIL_HOST_USER}
                 # EMAIL_FROM_NAME:
-                PUID: "568"
-                PGID: "568"
                 CALDAV_ALLOW_PRIVATE_HOSTS: true
