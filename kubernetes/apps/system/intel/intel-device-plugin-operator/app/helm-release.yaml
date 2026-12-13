@@ -16,6 +16,8 @@ spec:
   dependsOn:
     - name: node-feature-discovery
       namespace: kube-system
+  upgrade:
+    serverSideApply: disabled
   values:
     # controllerExtraArgs: |
     #   - --devices=gpu
