@@ -16,3 +16,4 @@ resources:
   - mussoncraft/ks.yaml
   - n8n/ks.yaml
   - nebula-sync/ks.yaml
+  - ntfy/ks.yaml
