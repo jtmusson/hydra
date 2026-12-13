@@ -10,3 +10,4 @@ resources:
   - jellyfin/ks.yaml
   - linkwarden/ks.yaml
   - makemkv/ks.yaml
+  - metube/ks.yaml
