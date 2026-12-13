@@ -60,7 +60,7 @@ spec:
             credentials: backblaze
             type: restic
             dest:
-              enabled: true # change to true on restore
+              enabled: false # change to true on restore
               cacheCapacity: 10Gi
             src:
               enabled: true
