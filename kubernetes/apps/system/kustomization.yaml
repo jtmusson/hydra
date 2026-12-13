@@ -6,6 +6,7 @@ resources:
   - system-upgrade
   - cert-manager/ks.yaml
   - clusterissuer/ks.yaml
+  - generic-device-plugin/ks.yaml
   - kubernetes-reflector/ks.yaml
   - metallb/ks.yaml
   - metallb-config/ks.yaml
