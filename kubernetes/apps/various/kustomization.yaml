@@ -3,4 +3,5 @@ kind: Kustomization
 resources:
   - audiobookshelf/ks.yaml
   - ext-scrutiny/ks.yaml
+  - handbrake/ks.yaml
   - makemkv/ks.yaml
