@@ -1,0 +1,61 @@
+---
+# yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/websites/refs/heads/main/truecharts/public/schemas/helm-release/32.13.2.schema.json
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: shlink-web-client
+  namespace: shlink-web-client
+spec:
+  interval: 1h
+  chart:
+    spec:
+      chart: shlink-web-client
+      version: 17.1.0
+      sourceRef:
+        kind: HelmRepository
+        name: truecharts
+        namespace: flux-system
+  values:
+    global:
+      stopAll: false
+    image:
+      repository: ghcr.io/getshlink/shlink-web-client
+      tag: 4.9.1@sha256:732c291bcc099d6ff51038bcfba374be87494fa2916683a44d3135ea57cbe935
+    resources:
+      requests:
+        cpu: 10m
+    credentials:
+      backblaze:
+        accessKey: "${B2_ACCESSKEY}"
+        bucket: "${B2_BUCKET}"
+        encrKey: "${B2_ENCRKEY}"
+        secretKey: "${B2_SECRETKEY}"
+        type: s3
+        url: "${B2_URL}"
+    ingress:
+      main:
+        enabled: true
+        ingressClassName: internal
+        annotations:
+          nginx.ingress.kubernetes.io/whitelist-source-range: ${WHITELIST_IP_RANGE},${PODNET}
+        hosts:
+          - host: shlink-web.${BASE_DOMAIN}
+        integrations:
+          certManager:
+            certificateIssuer: cloudflare-prod
+            enabled: true
+          homepage:
+            enabled: true
+            group: "Developer"
+            widget:
+              enabled: false
+    workload:
+      main:
+        podSpec:
+          containers:
+            main:
+              env:
+                SHLINK_SERVER_URL: https://${SHLINK_DOMAIN_EXT}
+                SHLINK_SERVER_API_KEY: ${SHLINK_API_KEY}
+                SHLINK_SERVER_NAME: ${SHLINK_DOMAIN_EXT}
+                SHLINK_SERVER_FORWARD_CREDENTIALS: false
