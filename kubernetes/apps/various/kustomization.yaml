@@ -6,4 +6,5 @@ resources:
   - handbrake/ks.yaml
   - home-assistant/ks.yaml
   - homepage/ks.yaml
+  - it-tools/ks.yaml
   - makemkv/ks.yaml
