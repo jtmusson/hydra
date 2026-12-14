@@ -24,7 +24,7 @@ spec:
       tag: 2026.12.0@sha256:3dedf71ad74825736d20b6ee351f21546f6cd7fac1241a64e75bc1f54f058046
     resources:
       requests:
-        cpu: 50m
+        cpu: 500m
       limits:
         cpu: 2000m
     podOptions:
