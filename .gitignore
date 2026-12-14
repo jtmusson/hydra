@@ -9,3 +9,4 @@ age.agekey
 # Kubernetes
 kubeconfig
 talosconfig
+.DS_Store
