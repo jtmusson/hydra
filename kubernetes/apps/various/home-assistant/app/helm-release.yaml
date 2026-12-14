@@ -15,7 +15,6 @@ spec:
         kind: HelmRepository
         name: truecharts
         namespace: flux-system
-  timeout: 45m
   values:
     global:
       stopAll: false

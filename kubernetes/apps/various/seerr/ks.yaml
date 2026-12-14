@@ -6,7 +6,7 @@ metadata:
 spec:
   interval: 1h
   retryInterval: 10m
-  timeout: 30m
+  timeout: 10m
   path: kubernetes/apps/various/seerr/app
   prune: true
   sourceRef:
