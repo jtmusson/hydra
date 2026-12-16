@@ -93,7 +93,7 @@ spec:
             main:
               env:
                 # renovate: datasource=custom.minecraft-bedrock depName=minecraft-bedrock
-                VERSION: 1.26.70.3
+                VERSION: 1.26.71.1
                 TRANSPORT: nethernet
                 SERVER_UDP_PORTS: "19140-19155"
                 ALLOW_CHEATS: true
