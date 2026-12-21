@@ -10,7 +10,7 @@ spec:
   chart:
     spec:
       chart: minecraft-bedrock
-      version: 16.3.1
+      version: 16.3.2
       sourceRef:
         kind: HelmRepository
         name: truecharts
@@ -21,7 +21,7 @@ spec:
     image:
       repository: ghcr.io/itzg/minecraft-bedrock-server
       pullPolicy: IfNotPresent
-      tag: 2026.12.1@sha256:d2668e5f2fc1ecbc7e58d3d1423905b96b244e9192124ed243137ba4c9ac0bf4
+      tag: 2026.12.2@sha256:d69fe0e4e1af551fcf3191800d35e4417002e89c5c69da07a03ead9585f58ed3
     resources:
       requests:
         cpu: 500m
