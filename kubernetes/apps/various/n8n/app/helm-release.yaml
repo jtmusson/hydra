@@ -10,7 +10,7 @@ spec:
   chart:
     spec:
       chart: n8n
-      version: 25.5.4
+      version: 25.6.0
       sourceRef:
         kind: HelmRepository
         name: truecharts
@@ -23,7 +23,7 @@ spec:
         cpu: 10m
     image:
       repository: ghcr.io/n8n-io/n8n
-      tag: stable@sha256:e58f2e66fe8f22ddc13445a3eb7bdbb9417e68fb24565fd680b1db87767ede04
+      tag: stable@sha256:4081c664e5529bf7c67ef82a95c843a3d2ab7e338f710e8ce6c69d4719e0105c
     deployment:
       N8N_HOST: n8n.${BASE_DOMAIN} # ensure ingress.main.hosts and below are updated
       N8N_EDITOR_BASE_URL: https://n8n.${BASE_DOMAIN}/
