@@ -33,7 +33,7 @@ spec:
           - name: KUBERNETES_SERVICE_PORT
             value: "6443"
           - name: KUBECONFIG
-            value: /tmp/.config/Headlamp/kubeconfigs/config
+            value: /etc/headlamp/kubeconfig/kubeconfig
         image: alpine/kubectl:1.38.0
         name: create-kubeconfig
         securityContext:
@@ -46,7 +46,7 @@ spec:
           runAsNonRoot: true
           runAsUser: 100
         volumeMounts:
-          - mountPath: /tmp/.config/Headlamp/kubeconfigs
+          - mountPath: /etc/headlamp/kubeconfig
             name: kubeconfig
             readOnly: false
   
@@ -54,11 +54,13 @@ spec:
       - name: kubeconfig
         emptyDir: {}
     volumeMounts:
-      - mountPath: /tmp/.config/Headlamp/kubeconfigs
+      - mountPath: /etc/headlamp/kubeconfig
         name: kubeconfig
         readOnly: true
 
     config:
+      extraArgs:
+        - "-kubeconfig=/etc/headlamp/kubeconfig/kubeconfig"
       watchPlugins: true
     pluginsManager:
       enabled: true
