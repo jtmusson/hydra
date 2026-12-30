@@ -24,7 +24,7 @@ spec:
     image:
       repository: docker.io/chrisvel/tududi
       pullPolicy: IfNotPresent
-      tag: 2.1.12@sha256:80d79578bee1ddc4ecee8bbd4e471d2fdc316b3c1bd59ea670d30e8a3d28a2bc
+      tag: 2.2.0@sha256:7cc68f9ec7c0ce2ed5e99622b6b4d7419288463853aeae9970dbeb8fb7a78f81
     credentials:
       backblaze:
         accessKey: "${B2_ACCESSKEY}"
